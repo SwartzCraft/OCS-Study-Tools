@@ -8,19 +8,21 @@ Independent, browser-based study tools for Officer Candidate School (OCS). Pract
 
 | Study tool | What it covers |
 | --- | --- |
-| [POI Study](https://swartzcraft.github.io/OCS-Study-Tools/military-history.html) | Military history review aligned to the instructor-provided program of instruction (POI), with flashcards, multiple-choice practice, and a practice test. |
-| [American Military History Reading Companion](https://swartzcraft.github.io/OCS-Study-Tools/american-military-history.html) | Volume I with chapter selection and mixed review. Includes Recall & Compare and Common Mix-Ups exercises, with printed source references. |
+| [Military History](https://swartzcraft.github.io/OCS-Study-Tools/history.html) | Opens the Reading Companion and Military History Practice, with standalone HTML downloads for both. |
+| [American Military History Reading Companion](https://swartzcraft.github.io/OCS-Study-Tools/american-military-history.html) | Volumes I and II with chapter and mixed review, supplemental notes, Recall & Compare, and Common Mix-Ups. |
+| [Military History Practice](https://swartzcraft.github.io/OCS-Study-Tools/military-history.html) | Flashcards, instant-feedback multiple choice, and scored practice tests that default to 25 questions. Missed questions link to their Companion sections. The old Retest Review URL points here. |
+| [UCMJ Study Companion](https://swartzcraft.github.io/OCS-Study-Tools/ucmj-study-companion.html) | Five sections covering foundations, National Guard applicability, disciplinary processes, rights, and common punitive articles. Includes short-answer checks, scenarios, and reference links. |
 
 ## How to use it
 
-Open the [Military History page](https://swartzcraft.github.io/OCS-Study-Tools/history.html) and choose a study tool. To study offline, use its **Download** button and open the saved HTML file in a desktop browser.
+Open the Study Hub and choose a topic. For Military History, use the **Download** buttons on the History page and save both study files in the same folder so review links work offline. For UCMJ, save the standalone HTML file and open it in a desktop browser. External references require internet access.
 
 These tools supplement the assigned readings and instructor-provided materials. Follow cadre guidance for course requirements.
 
-## What’s planned
+## What’s next
 
-- Remaining Volume II chapter review.
-- Additional OCS subjects and a cumulative practice test as more modules become available.
+- **OC Guide Chapter 9 — Required Knowledge.** The prepared starter module uses the 19 February 2026 Region E guide and covers the OCS Honor Code, Army Values, and leadership definition. It includes recitation prompts and a 10-question scored quiz.
+- **Cumulative practice test.** A mixed-topic test is planned as more modules become available.
 
 Follow [Issues](https://github.com/SwartzCraft/OCS-Study-Tools/issues) for work in progress.
 
