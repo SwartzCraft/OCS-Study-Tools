@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- START HERE: Search for EDIT COMPANION DATA to add content. Keep chapter IDs stable. The scripts below run navigation and display. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -185,9 +186,11 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
   </header>
   <main>
     <p id="hub-nav" hidden><a class="hub-link" href="./history.html">← Back to Military History</a></p>
-    <p class="muted">Complete chapter review for both volumes: Volume I, Chapters 1–16 and the epilogue; Volume II, the prologue and Chapters 1–14. Choose a chapter, a whole volume, or Both Volumes Review. Built from independent study notes to supplement the assigned readings and instructor-provided POI.</p>
+    <p class="muted">Complete chapter review for both volumes: Volume I, Chapters 1–16 and the epilogue; Volume II, the prologue and Chapters 1–14. Choose a chapter, a whole volume, or Both Volumes Review. Built from independent study notes to supplement the assigned readings.</p>
     <noscript><p>Enable JavaScript in a browser to use this offline study page.</p></noscript>
 
+    <p><a class="hub-link" href="./military-history.html">Military History Practice →</a></p>
+    <p class="muted" id="companion-error" role="status" hidden>The study data could not be read. Check the editing notes in the HTML file.</p>
     <div id="tool" hidden>
       <div class="modes" role="group" aria-label="Study mode">
         <button type="button" class="button primary" data-mode="chapters" aria-pressed="true">Chapter Review</button>
@@ -198,6 +201,10 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
       <label id="chapter-picker" class="chapter-picker">
         Scope <select id="chapter"></select>
       </label>
+      <details id="chapter-notes" class="card" hidden>
+        <summary id="notes-title">Supplemental chapter notes</summary>
+        <dl id="notes-list"></dl>
+      </details>
       <div class="order-controls">
         <label class="shuffle-toggle"><input type="checkbox" id="shuffle" aria-describedby="shuffle-help" autocomplete="off"> Shuffle cards</label>
         <button type="button" id="reshuffle" class="button" hidden>Reshuffle</button>
@@ -219,14 +226,21 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
       </div>
     </div>
   </main>
-  <footer class="muted">
-    <p>Independent study aid based on the assigned <cite>American Military History</cite> volumes and companion study notes. Page references are to the printed books. Follow assigned readings and cadre guidance for course requirements.</p>
-  </footer>
+  <footer class="muted"><p>Independent study aid for Officer Candidate School. Not an official assessment.</p><p>Companion to <cite>American Military History</cite>, Volumes I and II. Printed page references apply where shown.</p></footer>
 </div>
 
-<!-- EDIT STUDY DATA: Add chapters under "chapters"; set each new chapter's "id" to a unique value.
-     Cards use prompt, points (one or more answer lines), and source (printed book pages or chapters). Recall cards can also include a direction label.
-     Copy a whole row when adding a card. Keep commas between rows and use double quotes. -->
+<!-- EDIT COMPANION DATA BELOW
+  In "chapters", find a chapter by its title or id. Keep its id unchanged: Practice links use it.
+  Add a recall card under "cards" or a supplemental reading entry under "notes".
+  Copy one full row into that same list. Example:
+    {"prompt":"Question or heading the reader sees","points":["Answer or explanation"],"source":"Volume I, p. 4"}
+  "points" is a list of one or more text lines. "source" is the printed page or review reference.
+  "recall" and "mixups" use the same row format. "recall" can also have a "direction" label.
+  Put a comma after every row except the last in each list. To append below the last row,
+  add a comma to the old last row before pasting. Use double quotes; write " for an embedded quote.
+  If adding a chapter, copy a chapter block, give it a unique id, and add the same id in Practice's "sections".
+  Keep these comments outside the JSON block. Open the file locally after editing.
+-->
 <script type="application/json" id="study-data">
 {
   "chapters": [
@@ -244,6 +258,14 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"What is the difference between grand strategy, strategy, operational art, and tactics?","points":["Grand strategy draws on national or coalition resources, including political and economic means.","Strategy directs campaigns toward larger objectives. Operational art links major operations to those objectives. Tactics concerns the use of forces in battle."],"source":"Volume I, pp. 12–13"},
         {"prompt":"How did campaign honors evolve before the Army Flag was adopted?","points":["Silver rings were introduced in 1890 and campaign streamers in 1920. The Army Flag was adopted in 1956 to represent the entire service."],"source":"Volume I, p. 8"},
         {"prompt":"What does logistics cover, and what are lines of communications?","points":["Logistics concerns moving and sustaining forces. Lines of communications connect forces with their sources of supply and reinforcement."],"source":"Volume I, p. 13"}
+      ],
+      "notes": [
+        {"prompt":"How does the course define war?","points":["A violent conflict between organized groups with unknown resolve, each seeking to impose its will on the other."],"source":"Lesson 1 · Block 1A · Q1 · p. 1"},
+        {"prompt":"What are the twelve principles of war in this course?","points":["Mass, objective, offensive, surprise, economy of force, maneuver, unity of command, security, and simplicity. Plus three added later: legitimacy, restraint, and perseverance."],"source":"Lesson 1 · Block 1A · Q2 · p. 1"},
+        {"prompt":"Define legitimacy, restraint, and perseverance.","points":["Legitimacy: maintain legal, political, and moral authority. Restraint: limit collateral damage and prevent unnecessary force. Perseverance: remain committed to tactical, operational, and strategic end states."],"source":"Lesson 1 · Block 1A · Q3 · p. 1"},
+        {"prompt":"Name the three forms of maneuver from Lesson 1.","points":["Penetration, envelopment, and turning movement."],"source":"Lesson 1 · Block 1A · Q4 · p. 1"},
+        {"prompt":"What is a line of communication?","points":["The route from a base to forward operations, carrying movement, supplies, reinforcements, and communications."],"source":"Lesson 1 · Block 1A · Q5 · p. 1"},
+        {"prompt":"What does METT-TC stand for?","points":["Mission, enemy, troops, terrain and weather, time, and civil considerations."],"source":"Lesson 2 · Block 2A · Q6 · p. 1"}
       ]
     },
     {
@@ -270,6 +292,11 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"What happened at Quebec on 13 September 1759?","points":["Wolfe’s troops defeated Montcalm’s on the Plains of Abraham, showing that disciplined conventional forces could succeed under suitable conditions."],"source":"Volume I, p. 39"},
         {"prompt":"Which logistical conditions constrained armies in colonial North America?","points":["Poor roads, great distances, and dependence on imported supplies limited army size and heavy equipment. Waterways often made transportation more efficient."],"source":"Volume I, pp. 39–40"},
         {"prompt":"Which features of the colonial military experience carried into later American policy?","points":["Reliance on citizen forces and temporary volunteers, local independence, distrust of standing armies, and civilian supremacy helped shape later policy."],"source":"Volume I, pp. 41–42"}
+      ],
+      "notes": [
+        {"prompt":"Was the American rifle easy to use and suited to European linear tactics?","points":["No on both counts. It had better range and accuracy, but an even slower firing rate than the smoothbore musket, and it was less user-friendly."],"source":"Lesson 1 · Block 1B · Q1 · p. 1"},
+        {"prompt":"What were the strengths and weaknesses of the Native American way of war?","points":["Strength: stealth in wilderness terrain. Weaknesses: poor organization with an individual emphasis, poor security, and poor winter operations."],"source":"Lesson 1 · Block 1B · Q2 · p. 1"},
+        {"prompt":"Did the colonists invent the militia? Was it only volunteers and top-quality troops?","points":["No. It was an English tradition brought to America. Quality varied, men could be volunteers or draftees, and temporary duty by civilians meant discipline problems."],"source":"Lesson 1 · Block 1B · Q3 · p. 2"}
       ]
     },
     {
@@ -289,6 +316,19 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"When was Trenton, and why did the victory matter beyond the battlefield?","points":["On 26 December 1776, Washington’s forces surprised the Hessian garrison after crossing the Delaware. The victory restored confidence during a military and political crisis."],"source":"Volume I, pp. 70–73"},
         {"prompt":"When was Princeton, and what did it add to the result at Trenton?","points":["On 3 January 1777, Washington struck British troops at Princeton. Together the successes helped regain the initiative and disrupted British control in New Jersey."],"source":"Volume I, pp. 70–73"},
         {"prompt":"How could the Continental Army support independence despite losing territory?","points":["Its survival preserved organized resistance. The recovery at Trenton and Princeton showed that selective successes could revive the cause after serious losses."],"source":"Volume I, pp. 63–73"}
+      ],
+      "notes": [
+        {"prompt":"Did Britain rely only on militia and Indian-style tactics to beat the French?","points":["No. Colonial wars used mixed tactics. Enemy and terrain decided whether to fight guerrilla-style or with conventional linear tactics, as at Quebec."],"source":"Lesson 1 · Block 1B · Q4 · p. 2"},
+        {"prompt":"At Bunker Hill, which principles did the Patriots violate?","points":["Unity of command, through poor leadership coordination, and security, by failing to conceal their preparations."],"source":"Lesson 1 · Block 1C · Q1 · p. 2"},
+        {"prompt":"At Bunker Hill, did the British exploit the Patriot errors decisively?","points":["No. The British violated surprise and maneuver with a frontal assault and took about fifty percent casualties, many of them officers."],"source":"Lesson 1 · Block 1C · Q2 · p. 2"},
+        {"prompt":"What was the result of Bunker Hill?","points":["A British tactical victory and a Patriot psychological victory."],"source":"Lesson 1 · Block 1C · Q3 · p. 2"},
+        {"prompt":"What happened in the New York campaign of 1776?","points":["Washington was maneuvered out of the city, but he saved his army."],"source":"Lesson 1 · Block 1C · Q4 · p. 2"},
+        {"prompt":"Which principles did Washington use at Trenton and Princeton?","points":["Surprise, maneuver, and offensive."],"source":"Lesson 1 · Block 1D · Q1 · p. 2"},
+        {"prompt":"Did Trenton and Princeton have strategic impact?","points":["Yes. They were small tactical victories with big strategic impact. They restored morale, preserved the army, and rallied support for independence."],"source":"Lesson 1 · Block 1D · Q2 · p. 2"},
+        {"prompt":"Which principles did the British violate in the Saratoga Campaign?","points":["Simplicity, unity of command, and security."],"source":"Lesson 1 · Block 1D · Q3 · p. 2"},
+        {"prompt":"What was the impact of Saratoga?","points":["A failed British operation with big strategic effect. France recognized the United States and formed a military alliance."],"source":"Lesson 1 · Block 1D · Q4 · p. 3"},
+        {"prompt":"Were the Valley Forge supply problems caused by a lack of supplies?","points":["No. The cause was poor logistical organization. About 2,500 of 17,500 soldiers died, and the troops had to embrace perseverance."],"source":"Lesson 1 · Block 1D · Q5 · p. 3"},
+        {"prompt":"Who trained the army at Valley Forge, and in what?","points":["Inspector General von Steuben, in linear tactics."],"source":"Lesson 1 · Block 1D · Q6 · p. 3"}
       ]
     },
     {
@@ -308,6 +348,16 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"Why was Guilford Courthouse a costly British win?","points":["On 15 March 1781, Cornwallis held the field, but Greene’s forces inflicted heavy losses. The result did not solve Britain’s wider problem of controlling the South."],"source":"Volume I, pp. 95–98"},
         {"prompt":"What did French participation contribute at Yorktown, and when did Cornwallis surrender?","points":["Washington and Rochambeau brought American and French ground forces together. French naval forces blocked British relief. Cornwallis surrendered on 19 October 1781."],"source":"Volume I, pp. 98–102"},
         {"prompt":"What did the peace of 1783 accomplish, and what factors had made independence possible?","points":["The peace formally recognized American independence. The Army’s endurance, citizen support, allied assistance, and British political difficulties all contributed."],"source":"Volume I, pp. 102–104"}
+      ],
+      "notes": [
+        {"prompt":"Did the Continental Army show its Valley Forge improvements at Monmouth?","points":["Yes, in linear tactics. Washington rallied the troops and stopped the British counterattack. The battle was a draw."],"source":"Lesson 2 · Block 2A · Q1 · p. 1"},
+        {"prompt":"How did Tarleton treat surrendering Patriots at the Waxhaws, and what principle did that violate?","points":["His troops cut them down. It violated restraint and built popular support for the Patriot guerrilla war."],"source":"Lesson 2 · Block 2A · Q2 · p. 1"},
+        {"prompt":"What did Southern Patriot guerrillas target?","points":["British outposts and lines of communication, not the British main force. Francis Marion was the most notable leader, and the guerrillas had popular support."],"source":"Lesson 2 · Block 2A · Q3 · p. 1"},
+        {"prompt":"What did King's Mountain hurt for the British?","points":["British legitimacy and Tory perseverance."],"source":"Lesson 2 · Block 2A · Q4 · p. 1"},
+        {"prompt":"What did Greene do with his smaller army?","points":["He split it, forcing Cornwallis to split his own army."],"source":"Lesson 2 · Block 2A · Q5 · p. 1"},
+        {"prompt":"Which principles did Morgan use at Cowpens?","points":["Mass, surprise, maneuver, and economy of force. He read the aggressive Tarleton, used the terrain, and had his militia fire two volleys before falling back."],"source":"Lesson 2 · Block 2A · Q7 · p. 1"},
+        {"prompt":"What was the French fleet's most important role at Yorktown?","points":["Cutting the British line of communication by sea, not fire support."],"source":"Lesson 2 · Block 2A · Q8 · p. 1"},
+        {"prompt":"How did Washington handle the Newburgh affair?","points":["He defused the officers' challenge to civilian authority while supporting their grievances. The officers pledged loyalty to Congress, setting the precedent of civilian control."],"source":"Lesson 2 · Block 2B · Q1 · p. 2"}
       ]
     },
     {
@@ -328,6 +378,16 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"When was West Point established, and what need did it address?","points":["Congress established the U.S. Military Academy on 16 March 1802 under the Corps of Engineers. Technical education gradually increased the supply of professionally trained officers."],"source":"Volume I, pp. 122–124"},
         {"prompt":"How did the Louisiana Purchase and Lewis and Clark expedition serve different purposes?","points":["The 1803 purchase expanded U.S. territory. The Army expedition gathered geographic, scientific, and diplomatic information about the continent."],"source":"Volume I, pp. 124–127"},
         {"prompt":"Which tensions preceded renewed war in 1812?","points":["Tippecanoe in 1811 reflected frontier tensions. Maritime restrictions and impressment strained relations with Britain, while Army preparation lagged."],"source":"Volume I, p. 120 and pp. 127–128"}
+      ],
+      "notes": [
+        {"prompt":"Did Washington want a big, powerful regular army?","points":["No. He preferred a small army and a bigger militia."],"source":"Lesson 2 · Block 2B · Q2 · p. 2"},
+        {"prompt":"Is the President commander in chief of the militia at all times?","points":["No. Only when the militia is called into federal service."],"source":"Lesson 2 · Block 2B · Q3 · p. 2"},
+        {"prompt":"What powers does Congress hold over the military?","points":["It raises and supports armies, which is budget power. It makes rules for the services, such as the Uniform Code of Military Justice. And only Congress can formally declare war."],"source":"Lesson 2 · Block 2B · Q4 · p. 2"},
+        {"prompt":"Does Congress have exclusive power over the militia?","points":["No. The states and Congress share control. Congress organizes, arms, and disciplines the militia and can call it into federal service. The states appoint militia officers and conduct training."],"source":"Lesson 2 · Block 2B · Q5 · p. 2"},
+        {"prompt":"Why did Harmar and St. Clair lose, and why did Wayne win?","points":["Harmar and St. Clair had bad discipline and bad security. Wayne had better training, discipline, and security. He won his battles and got a treaty."],"source":"Lesson 2 · Block 2B · Q6 · p. 2"},
+        {"prompt":"In the 1792 Militia Act, did Congress use its constitutional militia powers?","points":["No. It called for massive enrollment but gave no real means of arming or disciplining the militia. It also limited service to three months a year and barred service outside the United States."],"source":"Lesson 2 · Block 2B · Q7 · p. 2"},
+        {"prompt":"Did Jefferson build up the Army?","points":["No, he cut it. But he established the Military Academy at West Point and included the Army in the Lewis and Clark expedition."],"source":"Lesson 2 · Block 2B · Q8 · p. 2"},
+        {"prompt":"Did prewar supply and militia policies prepare the United States for the War of 1812?","points":["No. Supply was atrocious and the militia was restricted. Poor preparation, bad leadership, poor supply, and militia limits defeated all three 1812 campaigns into Canada."],"source":"Lesson 2 · Block 2C · Q1 · p. 3"}
       ]
     },
     {
@@ -346,6 +406,16 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"When was the Battle of New Orleans, and why did fighting continue after the treaty was signed?","points":["The battle took place on 8 January 1815. News of the signed peace had not reached the armies."],"source":"Volume I, pp. 153–155"},
         {"prompt":"What did the Treaty of Ghent settle, and what remained unresolved?","points":["Signed on 24 December 1814, the agreement ended the war without resolving every original grievance. It was signed before the Battle of New Orleans."],"source":"Volume I, pp. 153–155"},
         {"prompt":"What did the War of 1812 show about the difference between raising a force and preparing one?","points":["The performance of regulars and militia varied. Trained leaders, sustained preparation, logistics, and control of waterways all mattered."],"source":"Volume I, pp. 155–156"}
+      ],
+      "notes": [
+        {"prompt":"What happened at Detroit in 1812?","points":["A British and Indian victory. The British force included Tecumseh and his followers."],"source":"Lesson 2 · Block 2C · Q2 · p. 3"},
+        {"prompt":"Did Lake Erie and the Thames have operational or strategic effect?","points":["Yes. Lake Erie secured the Detroit front line of communication and forced a British retreat. At the Thames, Tecumseh was killed, ending the British and Indian threat in that theater."],"source":"Lesson 2 · Block 2C · Q3 · p. 3"},
+        {"prompt":"What happened in the Creek War?","points":["A three-axis campaign against the Red Sticks, with Jackson the most effective axis. The Red Sticks lost conventional defensive battles, and Horseshoe Bend was the most decisive."],"source":"Lesson 2 · Block 2C · Q4 · p. 3"},
+        {"prompt":"Did regulars like Winfield Scott improve against British regulars?","points":["Yes, on the Niagara front, though there were no big victories."],"source":"Lesson 2 · Block 2C · Q5 · p. 3"},
+        {"prompt":"How did the militia perform at Bladensburg?","points":["It failed because of poor training and poor leadership, and Washington, D.C. was burned."],"source":"Lesson 2 · Block 2C · Q6 · p. 3"},
+        {"prompt":"Did militia performance improve at North Point and New Orleans?","points":["Yes. Better resolve and leadership stopped the British at North Point and saved Baltimore. At New Orleans, after the peace treaty, Jackson gave strong leadership to diverse troops, including militia, and used the terrain well."],"source":"Lesson 2 · Block 2C · Q7 · p. 3"},
+        {"prompt":"Did Lake Champlain have operational or strategic effect?","points":["Yes. The naval battle near Plattsburgh was decisive. The British lost the lake and their line of communication, which ended the invasion."],"source":"Lesson 2 · Block 2C · Q8 · p. 3"},
+        {"prompt":"What were the War of 1812 results?","points":["Taking Canada failed, because of poor logistics. The Indian threat was reduced. Ending Royal Navy harassment failed. Confirming sovereignty succeeded, helped by naval victories on the lakes."],"source":"Lesson 2 · Block 2C · Q9 · p. 3"}
       ]
     },
     {
@@ -364,6 +434,10 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"Cherokee removal — When did this occur, and why does it matter?","points":["1838. Army enforced forced removal from ancestral lands; Trail of Tears demonstrates military involvement in coercive federal policy and civilian suffering."],"source":"Volume I, pp. 171–172"},
         {"prompt":"Texas question — When did this occur, and why does it matter?","points":["1836–1845. Texas independence and later American annexation intensified conflict over territory and relations with Mexico."],"source":"Volume I, pp. 173–174"},
         {"prompt":"Professional officer development — When did this occur, and why does it matter?","points":["Early 1800s. West Point and professional study improved technical competence; Mexican War later demonstrated the value of trained junior officers."],"source":"Volume I, pp. 174–175"}
+      ],
+      "notes": [
+        {"prompt":"What made the Army succeed in the Second Seminole War?","points":["Relentless, year-round campaigns, better transport, denying the Seminoles sustenance, and negotiations. Earlier, the Army had avoided summer campaigning."],"source":"Lesson 2 · Block 2D · Q1 · p. 4"},
+        {"prompt":"Were all the Seminoles removed?","points":["Nearly all, but not all."],"source":"Lesson 2 · Block 2D · Q2 · p. 4"}
       ]
     },
     {
@@ -382,6 +456,16 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"Treaty of Guadalupe Hidalgo — When did this occur, and why does it matter?","points":["2 Feb 1848. Mexico ceded extensive territory; settlement transformed continental geography and intensified American disputes over slavery's expansion."],"source":"Volume I, p. 192"},
         {"prompt":"New frontier duties — When did this occur, and why does it matter?","points":["After 1848. Army's responsibilities expanded across acquired territory; small dispersed garrisons faced long communications and supply lines."],"source":"Volume I, pp. 192–194"},
         {"prompt":"Weapons and doctrine — When did this occur, and why does it matter?","points":["1850s. Rifled small arms increased range and accuracy; tactical adaptation lagged, foreshadowing costly Civil War combat."],"source":"Volume I, pp. 194–196"}
+      ],
+      "notes": [
+        {"prompt":"What was the United States aim in the Mexican War?","points":["To seize what is now the American Southwest, through multiple offensives that would seize the land or end any Mexican threat to it."],"source":"Lesson 3 · Block 3A · Q1 · p. 1"},
+        {"prompt":"What helped Taylor win at Palo Alto?","points":["Mobile United States artillery and favorable terrain."],"source":"Lesson 3 · Block 3A · Q2 · p. 1"},
+        {"prompt":"Did Taylor maneuver well at Monterrey, and why was the outcome controversial?","points":["Yes. He maneuvered well to fix the Mexicans in the town and fought an urban battle. It was controversial because he let the Mexican army leave, which angered President Polk."],"source":"Lesson 3 · Block 3A · Q3 · p. 1"},
+        {"prompt":"Were Taylor's early supply problems his fault?","points":["Partly his fault, and partly not."],"source":"Lesson 3 · Block 3A · Q4 · p. 1"},
+        {"prompt":"How did Taylor stop Santa Anna at Buena Vista?","points":["Good use of defensive terrain, mobile artillery again, and his cool leadership."],"source":"Lesson 3 · Block 3A · Q5 · p. 1"},
+        {"prompt":"Why did Scott's Mexico City campaign succeed?","points":["Good use of all the principles of war, maneuver especially. He planned well and had excellent logistics."],"source":"Lesson 3 · Block 3A · Q6 · p. 1"},
+        {"prompt":"Compare Taylor's Monterrey campaign and Scott's Mexico City campaign. Did both succeed only by luck?","points":["No. Both succeeded, but Scott's planning and logistics were far better. Neither succeeded only by luck."],"source":"Lesson 3 · Block 3A · Q7 · p. 1"},
+        {"prompt":"How did Scott handle affairs after taking Mexico City?","points":["His civil affairs drew Mexican support away from their own government. He secured a favorable treaty while averting a wider war."],"source":"Lesson 3 · Block 3A · Q8 · p. 1"}
       ]
     },
     {
@@ -397,6 +481,15 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"Command and cohesion — When did this occur, and why does it matter?","points":["Jul 1861. Untrained formations, confused control, and exhausted troops limited ability to exploit or recover from battlefield changes."],"source":"Volume I, pp. 209–213"},
         {"prompt":"Long-war mobilization — When did this occur, and why does it matter?","points":["Late 1861. Union expanded enlistments and organization; McClellan developed Army of the Potomac but hesitated to commit it decisively."],"source":"Volume I, pp. 214–216"},
         {"prompt":"Coordination problem — When did this occur, and why does it matter?","points":["1861. Separate departments and competing priorities hindered unified strategy; Army growth required logistics, staff work, and training beyond recruiting numbers."],"source":"Volume I, pp. 214–220"}
+      ],
+      "notes": [
+        {"prompt":"What were the Union and Confederate war aims?","points":["The Union aimed to restore the Union, later adding emancipation. The Confederacy aimed to stay independent and preserve its way of life, like the Patriots in the Revolution."],"source":"Lesson 3 · Block 3B · Q1 · p. 2"},
+        {"prompt":"What was the Confederate offensive-defensive strategy?","points":["The idea that the best defense is a good offense. It explains many of Lee's actions."],"source":"Lesson 3 · Block 3B · Q2 · p. 2"},
+        {"prompt":"Did railroads and telegraphs affect operational-level events?","points":["Yes, hugely. Railroads were often the objectives or facilitators of campaigns, and telegraphs coordinated rail travel and armies. Before and during First Bull Run, the Rebels used telegraph and rail to bring reinforcements."],"source":"Lesson 3 · Block 3B · Q3 · p. 2"},
+        {"prompt":"Were telegraphs useful at the tactical level?","points":["No. They were too cumbersome for battlefield maneuver, though the Union tried them in a few battles."],"source":"Lesson 3 · Block 3B · Q4 · p. 2"},
+        {"prompt":"Did Army tactics account for rifled muskets? What hurt their effectiveness?","points":["Armies tried to adjust, but they still used cumbersome, large linear formations, often with inexperienced leaders and soldiers."],"source":"Lesson 3 · Block 3B · Q5 · p. 2"},
+        {"prompt":"Was the Anaconda Plan ridiculed, and how did the blockade go?","points":["It was initially ridiculed. But the Union Navy set up the blockade quickly, which was its most important contribution in 1861, and tightened it effectively over time."],"source":"Lesson 3 · Block 3B · Q6 · p. 2"},
+        {"prompt":"What was the result of First Bull Run?","points":["A confused Rebel victory that hurt the Union push for a quick strike and an early end to the war."],"source":"Lesson 3 · Block 3B · Q7 · p. 2"}
       ]
     },
     {
@@ -414,6 +507,14 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"Shiloh — When did this occur, and why does it matter?","points":["6–7 Apr 1862. Confederate surprise nearly overwhelmed Grant; reinforcement and Union counterattack recovered battlefield at severe cost."],"source":"Volume I, pp. 242–244"},
         {"prompt":"Perryville and Stones River — When did this occur, and why does it matter?","points":["Oct 1862–Jan 1863. Confederate invasions failed to secure lasting western gains; Union maintained pressure in Kentucky and Tennessee."],"source":"Volume I, pp. 244–248"},
         {"prompt":"Trans-Mississippi operations — When did this occur, and why does it matter?","points":["1862. Pea Ridge helped secure Missouri for Union; fighting beyond Mississippi had strategic value despite eastern publicity."],"source":"Volume I, pp. 248–250"}
+      ],
+      "notes": [
+        {"prompt":"What did Grant gain at Forts Henry and Donelson?","points":["River access into the Deep South."],"source":"Lesson 3 · Block 3C · Q1 · p. 2"},
+        {"prompt":"At Shiloh, did Grant violate security? Did he still win?","points":["Yes, poor Union security enabled Rebel surprise. He still won, attacking successfully on the second day. But his losses were high, and his operational offensive stalled."],"source":"Lesson 3 · Block 3C · Q2 · p. 2"},
+        {"prompt":"Did Bragg have the legitimacy to win Kentuckians' support?","points":["No. Local support was weaker than expected. That, poor supplies, and the costly stalemate at Perryville forced his retreat."],"source":"Lesson 3 · Block 3C · Q3 · p. 3"},
+        {"prompt":"Did Lee use the offensive to defend Richmond in the Seven Days' Battles?","points":["Yes. Lee was very offensive, and his repeated attacks forced the Union retreat. McClellan consistently failed at the offensive. Stonewall Jackson assisted after doing well in the Shenandoah Valley."],"source":"Lesson 3 · Block 3C · Q4 · p. 3"},
+        {"prompt":"Why did Lee fight at Second Bull Run?","points":["He moved quickly to beat Pope's army before McClellan's army could join it."],"source":"Lesson 3 · Block 3C · Q5 · p. 3"},
+        {"prompt":"Did McClellan use the offensive well at Antietam to destroy Lee's army and inspire full emancipation?","points":["No. Despite having Lee's lost orders, McClellan failed at the offensive again. Lee fought outnumbered with a river behind him, and his army was hurt but intact. Antietam led to the Emancipation Proclamation, which was not full emancipation."],"source":"Lesson 3 · Block 3C · Q6 · p. 3"}
       ]
     },
     {
@@ -430,6 +531,16 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"Tullahoma — When did this occur, and why does it matter?","points":["Jun–Jul 1863. Rosecrans maneuvered Bragg out of central Tennessee, showing operational gains need not require a major pitched battle."],"source":"Volume I, pp. 272–275"},
         {"prompt":"Chickamauga — When did this occur, and why does it matter?","points":["19–20 Sep 1863. Confederate breakthrough drove Union army toward Chattanooga; Thomas's defense prevented more complete collapse."],"source":"Volume I, pp. 275–278"},
         {"prompt":"Chattanooga — When did this occur, and why does it matter?","points":["Nov 1863. Grant restored supply and coordinated attacks; Union victory opened access to Georgia."],"source":"Volume I, pp. 278–280"}
+      ],
+      "notes": [
+        {"prompt":"How did Grant take Vicksburg, and at what cost?","points":["Through excellent maneuver and joint operations with the Navy, followed by a successful siege. It was relatively low-cost and secured the Mississippi River for the Union."],"source":"Lesson 3 · Block 3D · Q1 · p. 3"},
+        {"prompt":"At Chancellorsville, how well did Lee maneuver? Did his envelopment come early or late, and did he crush Hooker?","points":["Masterfully, using offensive and maneuver, after Hooker botched his own brilliant plan. The envelopment came late in the day and succeeded at a price. It frustrated the Union army but did not crush it."],"source":"Lesson 3 · Block 3D · Q2 · p. 3"},
+        {"prompt":"Why did Lee go north in the Gettysburg campaign?","points":["To take the war into enemy territory, relieve the threat to Richmond, gather supplies from Northern farms, and perhaps win a victory that would force the Union to sue for peace."],"source":"Lesson 3 · Block 3D · Q3 · p. 3"},
+        {"prompt":"What happened on each day at Gettysburg?","points":["Lee moved north with no cavalry screen, leading to a large meeting engagement. Day one: the Union was pushed onto Cemetery Ridge and gained interior lines. Day two: the Rebel envelopments had timing problems and failed to take key terrain. Day three: Pickett's Charge."],"source":"Lesson 3 · Block 3D · Q4 · p. 4"},
+        {"prompt":"Did Gettysburg decide the war?","points":["No. Lee retreated to Virginia without the big win he wanted, and maneuvering continued for the rest of 1863."],"source":"Lesson 3 · Block 3D · Q5 · p. 4"},
+        {"prompt":"How did Rosecrans start the 1863 campaign, and what happened at Chickamauga?","points":["He maneuvered brilliantly to take central Tennessee and Chattanooga. But railroads brought Bragg reinforcements. Day one was a bloody stalemate. On day two, a failed Rebel envelopment became a successful penetration. The Rebel success was incomplete."],"source":"Lesson 4 · Block 4A · Q1 · p. 1"},
+        {"prompt":"How did Grant save Chattanooga?","points":["He replaced Rosecrans, used rail support and the Cracker Line, then broke out at Lookout Mountain and Missionary Ridge. At Missionary Ridge, a failed envelopment became a successful penetration."],"source":"Lesson 4 · Block 4A · Q2 · p. 1"},
+        {"prompt":"At Chickamauga and Missionary Ridge, did the envelopments go according to plan?","points":["No. In both, a failed envelopment turned into a successful penetration."],"source":"Lesson 4 · Block 4A · Q3 · p. 1"}
       ]
     },
     {
@@ -447,6 +558,14 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"Appomattox — When did this occur, and why does it matter?","points":["9 Apr 1865. Lee surrendered Army of Northern Virginia after retreat from Petersburg; other Confederate forces surrendered separately afterward."],"source":"Volume I, pp. 299–301"},
         {"prompt":"Johnston's surrender — When did this occur, and why does it matter?","points":["Apr 1865. Agreement with Sherman ended major Confederate resistance in Carolinas; national conflict ended through a series of capitulations."],"source":"Volume I, pp. 300–301"},
         {"prompt":"Dimensions of war — What is the main takeaway?","points":["Mass armies, emancipation, industry, railways, communications, and sustained campaigning transformed American warfare and federal power."],"source":"Volume I, pp. 301–304"}
+      ],
+      "notes": [
+        {"prompt":"Did Grant's 1864 strategy envision negotiations or total war? Respect for southern property? Sequential or continuous campaigns?","points":["Hard total war to break southern will, with no respect for property that helped the war effort. Coordinated, continuous campaigns, plus the Anaconda blockade."],"source":"Lesson 4 · Block 4A · Q4 · p. 1"},
+        {"prompt":"Did the Overland Campaign win decisively against Lee?","points":["No. Many battles failed to meet Grant's aim of destroying Lee's army, losses were high, and it ended in the Petersburg siege. But it crippled Lee operationally and strategically."],"source":"Lesson 4 · Block 4A · Q5 · p. 1"},
+        {"prompt":"How did Sherman take Atlanta, and what did it achieve?","points":["Through several turning movements. Atlanta fell in early September, denying the South a rail center. It helped secure Lincoln's re-election and showed resolve to fight on for reunification."],"source":"Lesson 4 · Block 4A · Q6 · p. 1"},
+        {"prompt":"What did the 1864 election pit against each other?","points":["Lincoln's pledge to fight on for reunification against the Democrats' pledge, under McClellan, to negotiate with the Confederacy. As of August, Lincoln looked likely to lose."],"source":"Lesson 4 · Block 4A · Q7 · p. 2"},
+        {"prompt":"Did Sheridan in the Shenandoah Valley and Sherman on the March to the Sea destroy items that helped the Rebel war effort?","points":["Yes. That was hard, total war."],"source":"Lesson 4 · Block 4A · Q8 · p. 2"},
+        {"prompt":"Name some Civil War impacts on the Army.","points":["The first United States Army conscription, an expanded Quartermaster Corps, telegraphs and railroads, new branches such as the Signal Corps, major depots, and medical organization."],"source":"Lesson 4 · Block 4A · Q9 · p. 2"}
       ]
     },
     {
@@ -463,6 +582,13 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"Line and staff friction — What is the main takeaway?","points":["Separate administrative bureaus and field commands complicated coordination; reform debates anticipated need for a stronger General Staff."],"source":"Volume I, pp. 316–317"},
         {"prompt":"Technical development — When did this occur, and why does it matter?","points":["Late 1800s. Improved rifles, artillery, communications, and transport changed capabilities; procurement and doctrine did not always keep pace."],"source":"Volume I, pp. 317–320"},
         {"prompt":"Civil accomplishments — What is the main takeaway?","points":["Army contributed to engineering, scientific investigation, public works, medicine, and exploration beyond its direct combat role."],"source":"Volume I, pp. 320–322"}
+      ],
+      "notes": [
+        {"prompt":"Who dominated Reconstruction policy, the President or Congress?","points":["Congress. Military districts ran the South until 1870. After that, the Army protected new governments and freedmen and assisted marshals."],"source":"Lesson 4 · Block 4B · Q1 · p. 2"},
+        {"prompt":"Did the United States expand the Army to persevere in Reconstruction?","points":["No. The Army was cut drastically and couldn't cover the South. Perseverance waned, the reforms were incomplete and temporary, and the Army's Reconstruction presence ended in 1877."],"source":"Lesson 4 · Block 4B · Q2 · p. 2"},
+        {"prompt":"Did the post-Reconstruction backlash produce an airtight ban on Army law enforcement?","points":["No. The Posse Comitatus Act has many loopholes. The 1894 Pullman Strike is the textbook's loophole example."],"source":"Lesson 4 · Block 4B · Q3 · p. 2"},
+        {"prompt":"Did Emory Upton and John Logan both want reform? What kind?","points":["Both wanted reform. Upton wanted a stronger, professional regular Army with West Point officers, a war college, and a general staff, supplemented by federal reserves and a limited militia. Logan wanted a large, well-trained militia and volunteer force with less emphasis on regulars and West Point."],"source":"Lesson 4 · Block 4D · Q1 · p. 3"},
+        {"prompt":"Did the National Guard Association want to preserve militia units as they were?","points":["No. It wanted to improve them and pushed for more federal funding and guidance, not less."],"source":"Lesson 4 · Block 4D · Q2 · p. 3"}
       ]
     },
     {
@@ -481,6 +607,14 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"Apache campaigns — When did this occur, and why does it matter?","points":["1870s–1886. Crook and Miles used scouts, mobility, and persistent pursuit; Geronimo's 1886 surrender ended his group's continued resistance."],"source":"Volume I, pp. 337–339"},
         {"prompt":"Wounded Knee — When did this occur, and why does it matter?","points":["29 Dec 1890. Disarmament confrontation became mass killing of Lakota, including women and children; marked a tragic closing episode of the period."],"source":"Volume I, pp. 343–344"},
         {"prompt":"Campaign assessment — What is the main takeaway?","points":["Conventional battle counts alone cannot explain outcome; population pressure, food loss, transportation, and unequal resources transformed strategic situation."],"source":"Volume I, pp. 343–344"}
+      ],
+      "notes": [
+        {"prompt":"Which western Indian wars started badly for the Army, and why?","points":["Red Cloud's War, the Modoc War, the Nez Perce War, and the Sioux War with Custer at the Little Bighorn. Most officers lacked experience with Indian-style warfare."],"source":"Lesson 4 · Block 4C · Q1 · p. 2"},
+        {"prompt":"Did the South Plains, Modoc, and Apache wars present different challenges?","points":["Yes. Plains for the Comanche, lava beds for the Modoc, and desert for the Apache, each with different tactics."],"source":"Lesson 4 · Block 4C · Q2 · p. 3"},
+        {"prompt":"What approaches helped win the Indian wars?","points":["Perseverance in all but Red Cloud's War. Continuous campaigns into winter against resources, as in the South Plains and Sioux wars. Indian allies, such as the Apache Scouts. And converging campaigns, which did not always work, as in the early Sioux War."],"source":"Lesson 4 · Block 4C · Q3 · p. 3"},
+        {"prompt":"Did the Army avoid using Indian allies in the Apache Wars? Were the Apache Scouts always unreliable?","points":["No to both. The Army used Apache Scouts."],"source":"Lesson 4 · Block 4C · Q4 · p. 3"},
+        {"prompt":"In the Red Cloud, Nez Perce, and Modoc wars, did the Army consistently apply perseverance and good tactics to send all these Indians to reservations?","points":["No. All three started badly, and Red Cloud's War ended without perseverance or reservations."],"source":"Lesson 4 · Block 4C · Q5 · p. 3"},
+        {"prompt":"Did San Carlos and Pine Ridge keep Indians pacified?","points":["No. San Carlos led to a renewed Apache war, and Pine Ridge led to Wounded Knee."],"source":"Lesson 4 · Block 4C · Q6 · p. 3"}
       ]
     },
     {
@@ -498,6 +632,14 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"Philippine-American War — When did this occur, and why does it matter?","points":["1899–1902. Conflict shifted from conventional operations to insurgency; controlling territory required local security, intelligence, and political measures."],"source":"Volume I, pp. 360–363"},
         {"prompt":"Counterinsurgency methods — When did this occur, and why does it matter?","points":["1899–1902. Army combined civil administration and local forces with coercive operations; abuses and harsh measures complicated claims of pacification."],"source":"Volume I, pp. 363–365"},
         {"prompt":"Boxer uprising — When did this occur, and why does it matter?","points":["1900. American troops joined multinational expedition to relieve besieged legations in China; demonstrated new expeditionary role."],"source":"Volume I, pp. 366–367"}
+      ],
+      "notes": [
+        {"prompt":"Was the Army prepared for the Spanish-American War?","points":["No. Because of a rearmament program, the Navy was prepared. The Army, neglected, was not, and its rapid expansion bred support problems."],"source":"Lesson 4 · Block 4D · Q3 · p. 4"},
+        {"prompt":"How did the South Cuba campaign go?","points":["Bad logistics, a fortunate landing, tactical victories and a quick advance, but weak staff work and coordination, a brief siege, and heavy disease. A naval battle ended most Cuba combat operations."],"source":"Lesson 4 · Block 4D · Q4 · p. 4"},
+        {"prompt":"In the Philippines, did the Navy secure Manila Bay quickly? Did the Army work well with Filipino rebels? Was Manila a hard fight?","points":["Yes, the Navy was quick. No, there were tensions between the United States and the rebels. And no, Manila was a staged battle."],"source":"Lesson 4 · Block 4D · Q5 · p. 4"},
+        {"prompt":"What was the Filipino rebel strategy around the United States election? What kind of warfare, and did it work?","points":["After their conventional army was beaten within a year, they shifted to protracted guerrilla war until the 1900 election. It failed because McKinley, the pro-war President, was re-elected."],"source":"Lesson 5 · Block 5A · Q1 · p. 1"},
+        {"prompt":"How did the United States win the Philippine War?","points":["Through will, force, and conciliation. Force meant aggressive patrolling, even destructive raids, plus outposts, interdiction, and locals fighting locals in the Philippine Constabulary. Conciliation meant good civil affairs: aid and infrastructure programs, political participation, and amnesties."],"source":"Lesson 5 · Block 5A · Q2 · p. 1"},
+        {"prompt":"Did the United States balance destructive patrols with aid programs in the Philippines?","points":["Yes."],"source":"Lesson 5 · Block 5A · Q3 · p. 1"}
       ]
     },
     {
@@ -516,6 +658,14 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"National Defense Act — When did this occur, and why does it matter?","points":["1916. Expanded Regular Army, strengthened National Guard, and supported reserve and industrial preparedness without creating European-scale forces immediately."],"source":"Volume I, pp. 387–389"},
         {"prompt":"End of neutrality — When did this occur, and why does it matter?","points":["Feb–Apr 1917. Unrestricted submarine warfare and worsening German relations helped bring American declaration of war on 6 April."],"source":"Volume I, pp. 389–390"},
         {"prompt":"Army transformed — What is the main takeaway?","points":["Reforms created a stronger framework, but entry into industrial world war required expansion far beyond existing peacetime preparation."],"source":"Volume I, pp. 390–391"}
+      ],
+      "notes": [
+        {"prompt":"What did the Army do in China after the Boxer Rebellion?","points":["It kept one regiment in China until the late 1930s."],"source":"Lesson 5 · Block 5A · Q4 · p. 1"},
+        {"prompt":"Did both the Corps of Engineers and the Medical Corps play key roles at the Panama Canal?","points":["Yes. The Medical Corps' breakthroughs against tropical disease, first seen in Cuba, were an important factor in the Engineers' construction of the canal."],"source":"Lesson 5 · Block 5A · Q5 · p. 1"},
+        {"prompt":"Were the Mexico and China deployments both long-term? Both large? Did new weapons like warplanes do well?","points":["No to all three. China lasted years, but Pershing's Mexico expedition was short, out by 1917. Both were small, far less than division-size. And new technology like planes and trucks was used weakly."],"source":"Lesson 5 · Block 5A · Q6 · p. 1"},
+        {"prompt":"Did Pershing capture Villa?","points":["No. But his relatively small expedition, with limited aims and duration, suppressed border raids."],"source":"Lesson 5 · Block 5A · Q7 · p. 2"},
+        {"prompt":"Did Secretary of War Root favor Upton, Logan, or both? Did his reforms cover both the militia and regular command?","points":["Both. He met Upton's desire for better regular-Army command and Logan's desire for militia reform."],"source":"Lesson 5 · Block 5B · Q1 · p. 2"},
+        {"prompt":"In the early 1900s acts, did Guard advocates gain federal support in return for more federal control, or resist control?","points":["They gained greater federal support in return for more federal control and training. That brought monthly drills, annual training, standards, regular-officer involvement, a Militia Bureau, primary reserve status, and removal of service time and location limits."],"source":"Lesson 5 · Block 5B · Q2 · p. 2"}
       ]
     },
     {
@@ -524,6 +674,9 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
       "cards": [
         {"prompt":"Continuity and adaptation — When did this occur, and why does it matter?","points":["1775–1917. Small regular establishment repeatedly expanded through citizen participation; frontier service and overseas war demanded different organizations and skills."],"source":"Volume I, pp. 393–395"},
         {"prompt":"Institutions and resources — What is the main takeaway?","points":["Army development depended on civilian choices, professional learning, logistics, industry, and national objectives as much as on battlefield leadership."],"source":"Volume I, pp. 393–395"}
+      ],
+      "notes": [
+
       ]
     },
     {
@@ -534,6 +687,10 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"Marne and stalemate — When did this occur, and why does it matter?","points":["1914. French and British resistance checked German advance; entrenchment and firepower produced a continuous western front."],"source":"Volume II, pp. 2–3"},
         {"prompt":"Industrial attrition — When did this occur, and why does it matter?","points":["1915–1916. Artillery, machine guns, wire, and mass supply sustained costly offensives; new technologies did not immediately restore decisive maneuver."],"source":"Volume II, pp. 3–6"},
         {"prompt":"Verdun and Somme — When did this occur, and why does it matter?","points":["1916. Huge battles produced enormous casualties with limited territorial results; Allies needed additional manpower and resources."],"source":"Volume II, pp. 5–6"}
+      ],
+      "notes": [
+        {"prompt":"Why was the Western Front a stalemate?","points":["Failed plans, density with no flanks, and combined arms that favored the defense: mutually supporting trenches, poor communications for offensive operations, and underdeveloped offensive technology."],"source":"Lesson 5 · Block 5C · Q1 · p. 2"},
+        {"prompt":"What were Hutier tactics, and what did they require?","points":["German infiltration or stormtroop tactics against trench networks, using infantry combined arms, initiative, and maneuver. They required experience and training."],"source":"Lesson 5 · Block 5C · Q2 · p. 2"}
       ]
     },
     {
@@ -553,6 +710,14 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"Meuse Argonne — When did this occur, and why does it matter?","points":["26 Sep–11 Nov 1918. Difficult terrain, congestion, inexperienced units, and German resistance made sustained offensive costly; repeated adaptation improved performance."],"source":"Volume II, pp. 43–50"},
         {"prompt":"Armistice — When did this occur, and why does it matter?","points":["11 Nov 1918. Fighting stopped on Western Front; American contributions combined with Allied pressure and German exhaustion."],"source":"Volume II, pp. 49–51"},
         {"prompt":"War assessment — What is the main takeaway?","points":["American manpower and material potential mattered enormously; combat success also required organization, experienced leadership, and effective coalition support."],"source":"Volume II, pp. 51–52"}
+      ],
+      "notes": [
+        {"prompt":"Did World War One produce a managerial revolution in the Army? Did postwar officer education support it?","points":["Yes. New home-front agencies, a General Staff shake-up, and streamlined command relationships, including the modern numbered staff. Postwar education supported and sustained those lessons."],"source":"Lesson 5 · Block 5C · Q3 · p. 2"},
+        {"prompt":"What did the square division emphasize? What did the triangle division emphasize, and was it larger or smaller?","points":["The square division was big, built for mass and depth and staying power in prolonged combat, because maneuver opportunities were limited. The triangle division was smaller, built for flexibility, deployability, and maneuverability in global war."],"source":"Lesson 5 · Block 5C · Q4 · p. 2"},
+        {"prompt":"Was the Army trained well enough for Hutier-style tactics?","points":["No. There was no time for both stateside and in-theater training, and combined arms suffered. With no United States tanks built, there was no stateside tank training."],"source":"Lesson 5 · Block 5C · Q5 · p. 3"},
+        {"prompt":"What happened in the Army's first big battles in France?","points":["The First Division counterattacked at Cantigny. The Second and Third Divisions defended at Chateau-Thierry and along the Marne, where the Third Division became the Rock of the Marne."],"source":"Lesson 5 · Block 5C · Q6 · p. 3"},
+        {"prompt":"How did St. Mihiel go?","points":["A success, with good use of maneuver and timing and combined-arms experience. But the Germans were already planning to retreat, and many combined-arms problems remained."],"source":"Lesson 5 · Block 5C · Q7 · p. 3"},
+        {"prompt":"What problems did the Army face in the Meuse-Argonne?","points":["Greater German determination, tough trench networks, adverse terrain, and poor combined-arms coordination in penetration operations, with no advanced infantry tactics. Huge forces overtaxed logistics. Casualties were high and gains small."],"source":"Lesson 5 · Block 5C · Q8 · p. 3"}
       ]
     },
     {
@@ -569,6 +734,10 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"Prewar mobilization — When did this occur, and why does it matter?","points":["1940–1941. National Guard activation and first peacetime draft expanded manpower; equipment shortages constrained formation and training of new units."],"source":"Volume II, pp. 72–74"},
         {"prompt":"Large maneuvers — When did this occur, and why does it matter?","points":["1941. Exercises tested commanders, organization, logistics, and combined arms before combat; exposed weaknesses while building practical experience."],"source":"Volume II, pp. 72–75"},
         {"prompt":"Toward war — When did this occur, and why does it matter?","points":["1941. Support to Allies and worsening Pacific tensions increased commitments before formal American entry into World War II."],"source":"Volume II, pp. 74–76"}
+      ],
+      "notes": [
+        {"prompt":"Did National Guard units fight in France in World War One? Was the Guard the largest part of the Army in the 1920s and 1930s?","points":["Yes to both."],"source":"Lesson 5 · Block 5D · Q1 · p. 3"},
+        {"prompt":"In the 1930s, did the Army favor coast artillery or new technology like airborne and armor?","points":["Coast artillery and the Air Corps got budget priority. Airborne and armor got little or no money and attention."],"source":"Lesson 5 · Block 5D · Q2 · p. 3"}
       ]
     },
     {
@@ -586,6 +755,10 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"Cross Channel debate — When did this occur, and why does it matter?","points":["1942. American preference for early invasion faced British doubts and inadequate means; strategy depended on coalition agreement and actual resources."],"source":"Volume II, pp. 99–103"},
         {"prompt":"TORCH decision — When did this occur, and why does it matter?","points":["1942. North African invasion replaced immediate cross Channel attack; opened offensive against European Axis on a feasible timetable."],"source":"Volume II, pp. 102–104"},
         {"prompt":"End of defensive stage — When did this occur, and why does it matter?","points":["Late 1942. Allied resistance and growing American production created opportunities for sustained offensive warfare."],"source":"Volume II, pp. 103–104"}
+      ],
+      "notes": [
+        {"prompt":"Did President Roosevelt activate the Guard before Pearl Harbor and keep it activated?","points":["Yes to both, despite soldiers' grumbling about going \"over the hill in October.\""],"source":"Lesson 5 · Block 5D · Q3 · p. 3"},
+        {"prompt":"When were the Armored Force, parachute units, and the triangle division created?","points":["In the early 1940s, not the 1930s."],"source":"Lesson 5 · Block 5D · Q4 · p. 4"}
       ]
     },
     {
@@ -601,6 +774,12 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"Personnel and society — When did this occur, and why does it matter?","points":["1940s. Segregation, specialist demands, and expanding roles for women affected allocation of manpower and Army effectiveness."],"source":"Volume II, pp. 122–126"},
         {"prompt":"Balancing means and ends — What is the main takeaway?","points":["Industrial output, shipping, replacements, and logistics constrained strategy; global superiority did not remove local shortages or competing priorities."],"source":"Volume II, pp. 126–129"},
         {"prompt":"Coalition command — What is the main takeaway?","points":["Military plans emerged from negotiation as well as doctrine; national objectives and available resources shaped operational choices."],"source":"Volume II, pp. 126–129"}
+      ],
+      "notes": [
+        {"prompt":"Which theater had top priority, and did it get the most support early?","points":["Germany first. But Japan's early victories upset that, and Army divisions in Europe did not exceed those in the Pacific until late 1943. Ultimately, Europe kept greater priority."],"source":"Lesson 5 · Block 5E · Q1 · p. 4"},
+        {"prompt":"Did the United States want to invade France sooner or later, and why did Britain want later?","points":["The United States wanted to land as soon as possible, for mass and offensive. Britain wanted more supplies and peripheral operations to wear Germany down first, and it got its way, somewhat."],"source":"Lesson 5 · Block 5E · Q2 · p. 4"},
+        {"prompt":"Marshall cut the Army's planned divisions from 215 to how many, and why?","points":["To 90, to balance combat needs with war-production needs, using a replacement system instead of new units."],"source":"Lesson 5 · Block 5E · Q3 · p. 4"},
+        {"prompt":"What was the strategic objective in the European end game?","points":["Germany's fighting forces and war-making capacity, not Berlin or Prague."],"source":"Lesson 5 · Block 5E · Q6 · p. 4"}
       ]
     },
     {
@@ -622,6 +801,18 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"Ardennes offensive — When did this occur, and why does it matter?","points":["16 Dec 1944. German surprise attack created Bulge; Allied defensive resistance and redeployment prevented decisive breakthrough."],"source":"Volume II, pp. 159–162"},
         {"prompt":"Rhine and final advance — When did this occur, and why does it matter?","points":["Mar–Apr 1945. Remagen bridgehead and planned crossings enabled advance; Ruhr encirclement and Soviet pressure accelerated German collapse."],"source":"Volume II, pp. 163–165"},
         {"prompt":"V E Day — When did this occur, and why does it matter?","points":["8 May 1945. German surrender ended European war; occupation and political settlement replaced battlefield operations."],"source":"Volume II, pp. 164–165"}
+      ],
+      "notes": [
+        {"prompt":"What helped save United States forces at Kasserine Pass?","points":["In part, the Army's own organic artillery fires."],"source":"Lesson 6 · Block 6A · Q1 · p. 1"},
+        {"prompt":"What were the pitfalls and benefits of joint operations in Sicily?","points":["Fratricide during the landings, but also naval fire support that stopped German counterattacks against the beaches. Patton used offensive, maneuver, and surprise brilliantly."],"source":"Lesson 6 · Block 6A · Q2 · p. 1"},
+        {"prompt":"Did naval fire support help save landings in Sicily and at Salerno and Anzio?","points":["Yes. Air and naval fires helped save Salerno and the Anzio beachhead. But Anzio's turning movement did not achieve its aim."],"source":"Lesson 6 · Block 6A · Q3 · p. 1"},
+        {"prompt":"Why was Italy tougher than expected?","points":["Secondary priority, rugged terrain with little room for maneuver, and the Germans. Cassino was a stalemate."],"source":"Lesson 6 · Block 6A · Q4 · p. 1"},
+        {"prompt":"For D-Day, did the Allies need air and naval superiority?","points":["Yes, helped by the anti-submarine and strategic bombing campaigns."],"source":"Lesson 6 · Block 6B · Q1 · p. 1"},
+        {"prompt":"Did airborne drop zones support all the beaches? Did all the beaches have hilly, easy-to-defend terrain?","points":["No to both. United States airborne divisions supported Utah Beach. Omaha was the beach with rising terrain."],"source":"Lesson 6 · Block 6B · Q2 · p. 1"},
+        {"prompt":"Why was there a two-month delay before the breakout from Normandy?","points":["Ports and logistics, the hedgerows, and stiff German defense, especially at Caen."],"source":"Lesson 6 · Block 6B · Q3 · p. 1"},
+        {"prompt":"Did strained lines of communication slow the late-1944 move to Germany? Were terrain and obstacles a factor there and in Italy?","points":["Yes to both. Logistical overload forced a directed slowdown at the German border. Low resource priority also hurt Italy."],"source":"Lesson 6 · Block 6B · Q4 · p. 1"},
+        {"prompt":"Did Market Garden, the German Ardennes attack, and the United States forces at Remagen all overcome obstacles and exceed their aims?","points":["No. Only Remagen did, where offensive and initiative paid off. Market Garden was too ambitious, and the British First Airborne was destroyed. The German Ardennes attack was over-ambitious and failed."],"source":"Lesson 6 · Block 6B · Q5 · p. 2"},
+        {"prompt":"At the Battle of the Bulge, did the terrain favor a sustained German strike, and what role did Bastogne play?","points":["The terrain did not favor a sustained strike all the way to Antwerp. Bastogne became an obstacle once the United States held it. Airpower and aggressive maneuver drove the Germans back."],"source":"Lesson 6 · Block 6B · Q6 · p. 2"}
       ]
     },
     {
@@ -641,6 +832,16 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"China Burma India — When did this occur, and why does it matter?","points":["1942–1945. Allied cooperation, difficult communications, air supply, and Burma operations sought to sustain China and reopen land connections."],"source":"Volume II, pp. 195–198"},
         {"prompt":"Atomic bombs and surrender — When did this occur, and why does it matter?","points":["Aug–Sep 1945. Atomic attacks, Soviet entry, and cumulative military pressure preceded Japanese acceptance; formal surrender occurred on 2 September."],"source":"Volume II, pp. 198–199"},
         {"prompt":"Pacific assessment — What is the main takeaway?","points":["Combined arms, naval and air superiority, amphibious logistics, intelligence, and selective bypassing overcame distance and fortified defenses."],"source":"Volume II, pp. 199–200"}
+      ],
+      "notes": [
+        {"prompt":"Did the United States cross the Pacific on one axis or two? Island hop or take every island? Where did the axes meet?","points":["Two axes: Nimitz in the Central Pacific and MacArthur in the South Pacific. They island hopped, skipping Rabaul. The axes met in the Philippines, not Formosa."],"source":"Lesson 5 · Block 5E · Q4 · p. 4"},
+        {"prompt":"Where did the United States apply economy of force and mass in the Pacific war?","points":["Economy of force in China, which became secondary. That freed mass and maneuver for key islands at key times."],"source":"Lesson 5 · Block 5E · Q5 · p. 4"},
+        {"prompt":"Why is the Pacific called a three-ring circus?","points":["It was a struggle for bases surrounded by water. Land, sea, and air operations all had to go well."],"source":"Lesson 6 · Block 6C · Q1 · p. 2"},
+        {"prompt":"Did Guadalcanal teach the importance of air power?","points":["Yes. Henderson Airfield was the key terrain."],"source":"Lesson 6 · Block 6C · Q2 · p. 2"},
+        {"prompt":"What did Buna teach MacArthur?","points":["\"No more Bunas.\" Pick weakly defended but useful objectives, which is island hopping."],"source":"Lesson 6 · Block 6C · Q3 · p. 2"},
+        {"prompt":"Did the Battle of the Bismarck Sea show how airpower could isolate island objectives? Did air and submarine campaigns isolate Japan itself?","points":["Yes to both. Bismarck Sea isolated the Lae objective for the turning movement there, and air and submarine interdiction strangled Japan."],"source":"Lesson 6 · Block 6C · Q4 · p. 2"},
+        {"prompt":"To support island landings, did United States commanders use mass, surprise, security, and maneuver?","points":["Yes. Air and naval forces isolated the objective, for security. Feints and deception gave security and surprise. Nearby islands were taken for support, for maneuver and security. Bombardment and well-timed assault waves gave mass."],"source":"Lesson 6 · Block 6C · Q5 · p. 2"},
+        {"prompt":"Did the Japanese oppose the landings at Luzon and Okinawa?","points":["No. After the Marianas, they stopped trying to repel landings. They used inland terrain and field forts for a last-stand defense to inflict high United States losses and force a negotiated peace."],"source":"Lesson 6 · Block 6C · Q6 · p. 3"}
       ]
     },
     {
@@ -656,6 +857,9 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"NATO — When did this occur, and why does it matter?","points":["1949. Collective defense alliance institutionalized American commitment to Western Europe; peacetime overseas obligations became enduring."],"source":"Volume II, pp. 213–215"},
         {"prompt":"Army of 1950 — When did this occur, and why does it matter?","points":["1950. Reduced units, aging equipment, and occupation routines limited combat readiness despite growing global responsibilities."],"source":"Volume II, pp. 214–217"},
         {"prompt":"Intensifying Cold War — When did this occur, and why does it matter?","points":["1949–1950. Soviet atomic capability and Communist victory in China heightened threat perceptions; planning called for stronger conventional forces."],"source":"Volume II, pp. 217–218"}
+      ],
+      "notes": [
+        {"prompt":"What did the 1947 National Security Act create?","points":["The Department of Defense, the Joint Chiefs and a chairman, and the Air Force as a new service."],"source":"Lesson 6 · Block 6D · Q1 · p. 3"}
       ]
     },
     {
@@ -673,6 +877,18 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"Static warfare — When did this occur, and why does it matter?","points":["1951–1953. Front stabilized near original dividing line; raids, artillery, outpost battles, and negotiations replaced pursuit of total military victory."],"source":"Volume II, pp. 244–248"},
         {"prompt":"Armistice — When did this occur, and why does it matter?","points":["27 Jul 1953. Agreement stopped fighting and established demilitarized zone; prisoner issues had prolonged negotiations and no final peace treaty followed."],"source":"Volume II, pp. 247–250"},
         {"prompt":"Korean lessons — What is the main takeaway?","points":["Limited political objectives, readiness, coalition management, sustainment, and conventional strength remained essential despite nuclear-age expectations."],"source":"Volume II, pp. 250–252"}
+      ],
+      "notes": [
+        {"prompt":"Did the postwar reorganization sustain readiness so that Task Force Smith could stop the North Korean invasion?","points":["No. It was a hollow Army, with limited training, worn-out weapons, and understrength units. Task Force Smith was swept aside but bought time."],"source":"Lesson 6 · Block 6D · Q2 · p. 3"},
+        {"prompt":"Did the United States declare war in Korea?","points":["No. Truman acted under a United Nations resolution, with tacit congressional support. It was called a police action."],"source":"Lesson 6 · Block 6D · Q3 · p. 3"},
+        {"prompt":"Where did the United States and United Nations stop the North Koreans?","points":["At the Pusan Perimeter on the Naktong River."],"source":"Lesson 6 · Block 6D · Q4 · p. 3"},
+        {"prompt":"By what maneuver did the United States take Inchon, and what did it do?","points":["An operational turning movement with amphibious forces. It cut the main North Korean line of communication, assisted the Pusan breakout, and routed the North Koreans."],"source":"Lesson 6 · Block 6D · Q5 · p. 3"},
+        {"prompt":"After Inchon, what was the new United Nations aim?","points":["To advance into North Korea and unify all of Korea, quickly."],"source":"Lesson 6 · Block 6E · Q1 · p. 3"},
+        {"prompt":"On the advance north, describe the supply situation, the ground forces, and awareness of the Chinese.","points":["Strained, snarled logistics. Split ground forces, with Eighth Army and Tenth Corps divided. And MacArthur's overconfidence and lack of awareness, which led to maximum Chinese surprise in late November."],"source":"Lesson 6 · Block 6E · Q2 · p. 3"},
+        {"prompt":"Regarding firepower, what principle did Ridgway use? Did he raise morale?","points":["He exploited firepower mass against Chinese weaknesses. And yes, he restored Eighth Army's morale and offensive spirit, ordering \"Get tough, get off the roads.\""],"source":"Lesson 6 · Block 6E · Q3 · p. 4"},
+        {"prompt":"Why was MacArthur fired?","points":["For publicly expressing unwillingness to support presidential policy."],"source":"Lesson 6 · Block 6E · Q4 · p. 4"},
+        {"prompt":"From 1951 to 1953, did the United States face frustration over prisoners of war? Did it launch big offensives that gained much territory?","points":["Yes, there was frustrating haggling over prisoner exchange and care. And no, objectives were limited and mostly defensive, as at Pork Chop Hill."],"source":"Lesson 6 · Block 6E · Q5 · p. 4"},
+        {"prompt":"How did the Korean War end?","points":["With a cease-fire, not a peace treaty, on 27 July 1953. The communists conceded voluntary prisoner repatriation."],"source":"Lesson 6 · Block 6E · Q6 · p. 4"}
       ]
     },
     {
@@ -692,6 +908,14 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"Management and reorganization — When did this occur, and why does it matter?","points":["1960s. McNamara's planning and budgeting reforms emphasized resource choices; Army reorganized to meet conventional and nuclear requirements."],"source":"Volume II, pp. 277–280"},
         {"prompt":"ROAD and airmobility — When did this occur, and why does it matter?","points":["1960s. Flexible brigades replaced Pentomic structure; helicopter mobility expanded ability to concentrate forces despite difficult ground movement."],"source":"Volume II, pp. 280–283"},
         {"prompt":"Flexible response — What is the main takeaway?","points":["Range of conventional and unconventional capabilities offered alternatives to choosing between inaction and large-scale nuclear escalation."],"source":"Volume II, pp. 283–286"}
+      ],
+      "notes": [
+        {"prompt":"What was the New Look?","points":["Eisenhower's defense policy stressing nuclear deterrence. The budget favored missiles and the Air Force, not the Army."],"source":"Lesson 7 · Block 7A · Q1 · p. 1"},
+        {"prompt":"What was wrong with the Pentomic division?","points":["Its five small battle groups, built for the atomic battlefield, lacked sustainability and punch, and the technology wasn't ready. It wasn't viable for its main mission, was irrelevant for other scenarios, and was abandoned in the early 1960s."],"source":"Lesson 7 · Block 7A · Q2 · p. 1"},
+        {"prompt":"What happened at Little Rock in 1957 and Ole Miss in 1962?","points":["Local authorities could not or would not support federally ordered integration. Presidents put local National Guard units under federal control and sent regular units too."],"source":"Lesson 7 · Block 7A · Q3 · p. 1"},
+        {"prompt":"What was Flexible Response, and how did the Army react?","points":["Kennedy's policy of a wide spectrum of military capabilities. The Army created the ROAD division, which returned to a triangular structure with more sustainability and flexibility for conventional scenarios, and the Airmobile division, using helicopters for high mobility. Special Forces also expanded dramatically."],"source":"Lesson 7 · Block 7A · Q4 · p. 1"},
+        {"prompt":"Were the Pentomic, ROAD, and Airmobile divisions, and the wars each was designed for, all applicable to Vietnam?","points":["No. The Pentomic division was built for the atomic battlefield and had been abandoned."],"source":"Lesson 7 · Block 7A · Q5 · p. 1"},
+        {"prompt":"Did the Guard handle domestic disturbances from the 1950s through the 1970s smoothly and always under state authority?","points":["No. Not always smoothly, as the Kent State shootings show, and sometimes under federal control, as at Little Rock."],"source":"Lesson 7 · Block 7C · Q6 · p. 3"}
       ]
     },
     {
@@ -709,6 +933,14 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"CEDAR FALLS and JUNCTION CITY — When did this occur, and why does it matter?","points":["1967. Large operations disrupted bases and supplies but did not eliminate enemy ability to disperse and return."],"source":"Volume II, pp. 318–324"},
         {"prompt":"Central Highlands and border battles — When did this occur, and why does it matter?","points":["1966–1967. Enemy mobility and cross-border sanctuaries complicated decisive engagement; Americans used helicopters, artillery, and airpower to respond."],"source":"Volume II, pp. 324–329"},
         {"prompt":"Progress or stalemate — When did this occur, and why does it matter?","points":["1967. Enemy losses and favorable statistics did not necessarily establish political security; infiltration, local control, and public confidence remained critical."],"source":"Volume II, pp. 329–333"}
+      ],
+      "notes": [
+        {"prompt":"What made the Viet Cong effective?","points":["They were disciplined, focused South Vietnamese communists who meshed political and military programs to win popular support. The Ho Chi Minh Trail gave them sanctuary and a line of communication. They grew from 5,000 to 100,000 in five years."],"source":"Lesson 7 · Block 7B · Q1 · p. 1"},
+        {"prompt":"Did South Vietnam's early counterinsurgency measures like Strategic Hamlets have problems?","points":["Yes. Strategic Hamlets were a good idea with bad implementation. Diem's government also had trouble with ethnic and religious groups and a politicized, corrupt army. Diem's 1963 overthrow made things worse."],"source":"Lesson 7 · Block 7B · Q2 · p. 2"},
+        {"prompt":"Did South Vietnam's later counterinsurgency efforts exploit the success of big United States Army sweeps?","points":["No. South Vietnam was unable to do the counterinsurgency part."],"source":"Lesson 7 · Block 7B · Q3 · p. 2"},
+        {"prompt":"Was there in-theater unity of command in Vietnam?","points":["No."],"source":"Lesson 7 · Block 7B · Q4 · p. 2"},
+        {"prompt":"What was Westmoreland's Dilemma?","points":["Whether to focus on conventional war or on counterinsurgency."],"source":"Lesson 7 · Block 7B · Q5 · p. 2"},
+        {"prompt":"Were the South Vietnam corps areas the same in terrain, enemy, and tactics? Did Ia Drang, Binh Dinh, Dak To, and Cedar Falls need the same approach?","points":["No to both. Ia Drang in 1965 was airmobile units against North Vietnamese regulars. Dak To in 1967 was the 173rd Airborne's infantry against North Vietnamese regulars. Binh Dinh was counterinsurgency against the Viet Cong. Cedar Falls in 1967 was counterinsurgency conducted as a conventional sweep."],"source":"Lesson 7 · Block 7B · Q6 · p. 2"}
       ]
     },
     {
@@ -726,6 +958,13 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"Paris agreement and departure — When did this occur, and why does it matter?","points":["1973. Settlement enabled withdrawal of American combat forces; military disengagement did not create a durable political resolution."],"source":"Volume II, pp. 366–368"},
         {"prompt":"Fall of South Vietnam — When did this occur, and why does it matter?","points":["Apr 1975. North Vietnamese offensive culminated in capture of Saigon; American withdrawal and final South Vietnamese defeat were separate events."],"source":"Volume II, pp. 368–370"},
         {"prompt":"Vietnam assessment — What is the main takeaway?","points":["Battlefield effectiveness alone could not secure political aims; legitimacy, local institutions, external support, and national will shaped outcome."],"source":"Volume II, pp. 368–370"}
+      ],
+      "notes": [
+        {"prompt":"Did the Tet Offensive victory boost United States morale?","points":["No. Tet was mostly a Viet Cong attack that achieved surprise. The Viet Cong were crippled and the United States and South Vietnam won militarily, but it was a blow to United States morale. The United States reduced its commitment, stopped bombing the North, and started peace talks."],"source":"Lesson 7 · Block 7C · Q1 · p. 2"},
+        {"prompt":"Did General Abrams improve counterinsurgency?","points":["Yes, with some success: the CORDS and Phoenix programs, small units, firebase interdiction, advisors, and local militias. But larger problems remained in Army of the Republic of Vietnam morale, training, and leadership, plus government corruption."],"source":"Lesson 7 · Block 7C · Q2 · p. 2"},
+        {"prompt":"Given operations like the Laos incursion, was Vietnamization successful?","points":["No. The 1971 Laos incursion with South Vietnamese troops had a bad result and was a bad sign for Vietnamization. The 1970 Cambodia incursion had fair results but caused domestic uproar."],"source":"Lesson 7 · Block 7C · Q3 · p. 3"},
+        {"prompt":"Were My Lai and the Firebase Mary Ann defeat due only to poorly trained soldiers on one-year tours?","points":["No. Officer leadership failures were also a factor."],"source":"Lesson 7 · Block 7C · Q4 · p. 3"},
+        {"prompt":"Was the Guard's role in Vietnam limited or extensive?","points":["Limited. There was a conscious decision not to activate the Guard and Reserve, so the war relied on one-year tours by regulars and the draft, which strained training and leadership."],"source":"Lesson 7 · Block 7C · Q5 · p. 3"}
       ]
     },
     {
@@ -746,6 +985,15 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"Panama — When did this occur, and why does it matter?","points":["20 Dec 1989. JUST CAUSE used simultaneous attacks and joint forces to defeat Noriega's military apparatus; transition and stabilization followed combat."],"source":"Volume II, pp. 401–407"},
         {"prompt":"Goldwater Nichols — When did this occur, and why does it matter?","points":["1986. Defense reorganization strengthened joint structures and combatant command authority; institutional reform addressed problems revealed in earlier operations."],"source":"Volume II, pp. 406–407"},
         {"prompt":"Cold War conclusion — When did this occur, and why does it matter?","points":["1989–1991. Collapse of Soviet bloc changed strategic assumptions; rebuilt Army entered new era with stronger doctrine, equipment, and training."],"source":"Volume II, pp. 407–410"}
+      ],
+      "notes": [
+        {"prompt":"Did the Guard's limited Vietnam role help inspire the Total Force policy? Greater or lesser role?","points":["Yes. Total Force gave the Guard and Reserve greater roles in combat and combat- support deployments."],"source":"Lesson 7 · Block 7D · Q1 · p. 3"},
+        {"prompt":"Did post-Vietnam reforms include more roles for women? Professionalism or laxity? Training venues like the National Training Center?","points":["Yes, dramatically increased roles for women. An emphasis on training, discipline, professionalism, and pride instead of laxity. And yes, realistic training at the National Training Center, the Joint Readiness Training Center, and the Combat Maneuver Training Center, plus TRADOC and officer and NCO schools."],"source":"Lesson 7 · Block 7D · Q2 · p. 3"},
+        {"prompt":"What were the Big Five weapons, and their purpose?","points":["The Abrams tank, the Bradley fighting vehicle, the Apache helicopter, the Black Hawk helicopter, and the Patriot air-defense missile. Their purpose was to counter the Soviet threat in Europe with speed, survivability, communications, and first-round hits."],"source":"Lesson 7 · Block 7D · Q3 · p. 3"},
+        {"prompt":"Did AirLand Battle emphasize the defensive or the offensive? Maneuver and timing-related mass more or less?","points":["The offensive. AirLand Battle in the 1980s replaced Active Defense of 1976, which had stressed the primacy of the defense. It emphasized maneuver and timing-related mass more."],"source":"Lesson 7 · Block 7D · Q4 · p. 4"},
+        {"prompt":"How did the United States do in El Salvador?","points":["A limited advisor effort, kept small by memories of Vietnam, helped the government hold Marxist rebels at bay. Advisors had mixed success, and the war ended in a settlement."],"source":"Lesson 8 · Block 8A · Q1 · p. 1"},
+        {"prompt":"Did problems at Grenada help inspire the Goldwater-Nichols Act? Did that act help guarantee in-theater unity of command in Desert Storm?","points":["Yes to both. Grenada achieved its aims but had joint-operations snafus: poor unity of command, bad communications, and poor supply. Goldwater-Nichols in 1986 created theater unity of command, streamlined the chain of command, and created Special Operations Command. Schwarzkopf enjoyed unity of command thanks in part to it."],"source":"Lesson 8 · Block 8A · Q2 · p. 1"},
+        {"prompt":"Did night-vision devices help in Panama?","points":["Yes. Night-fighting technology and training paid off in Operation Just Cause."],"source":"Lesson 8 · Block 8A · Q3 · p. 1"}
       ]
     },
     {
@@ -765,6 +1013,16 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"Kosovo — When did this occur, and why does it matter?","points":["1999 onward. NATO air campaign preceded peacekeeping deployment; political restrictions and communal tensions shaped ground-force responsibilities."],"source":"Volume II, pp. 450–455"},
         {"prompt":"Army transformation — When did this occur, and why does it matter?","points":["Late 1990s–2001. Debate sought forces more deployable than heavy units yet more capable than light units; interim brigades and new systems reflected competing demands."],"source":"Volume II, pp. 455–459"},
         {"prompt":"Post Cold War lesson — What is the main takeaway?","points":["Combat, peace enforcement, humanitarian support, and stabilization required adaptable forces and clear political objectives."],"source":"Volume II, pp. 459–460"}
+      ],
+      "notes": [
+        {"prompt":"Did technology help logistics planning for Desert Shield? Was there even a plan?","points":["There was no deployment logistics plan, but the deployment succeeded in spite of glitches and shortfalls."],"source":"Lesson 8 · Block 8A · Q4 · p. 1"},
+        {"prompt":"What was Schwarzkopf's plan for Desert Storm?","points":["First, an air campaign to blind and disrupt Iraqi forces, which lasted 38 days. An ongoing amphibious demonstration. Then an economy-of-force effort at Kuwait while the main effort maneuvered and massed farther west."],"source":"Lesson 8 · Block 8A · Q5 · p. 1"},
+        {"prompt":"Which principles of war did Desert Storm highlight?","points":["Mass, surprise, maneuver, unity of command, and economy of force."],"source":"Lesson 8 · Block 8A · Q6 · p. 1"},
+        {"prompt":"In Desert Storm, did new weapons help firepower mass? Did they help maneuver?","points":["Yes to both."],"source":"Lesson 8 · Block 8A · Q7 · p. 2"},
+        {"prompt":"How was the National Guard hurt in Desert Storm?","points":["An Iraqi Scud missile killed 28 members of a National Guard Quartermaster unit."],"source":"Lesson 8 · Block 8A · Q8 · p. 2"},
+        {"prompt":"In the 1990s, did Somalia, Haiti, and Bosnia have the same conditions, approach, and results?","points":["No. Somalia was a failed state with warlords and famine. The mission expanded from food delivery to controlling warlords, combat grew to the October 1993 firefight, and public outrage led to withdrawal. Haiti replaced a dictator with an elected leader in a mostly peaceful process and transferred to United Nations control. In Bosnia, the Army was part of a multinational force that kept the peace with no fighting."],"source":"Lesson 8 · Block 8B · Q1 · p. 2"},
+        {"prompt":"Was Task Force Hawk's deployment to Kosovo smooth? Did it achieve combat success? Did it help inspire Army Transformation like Brigade Combat Teams?","points":["Not smooth, with problems that were partly its fault and partly not. No combat success. But yes, it supported Transformation initiatives like Brigade Combat Teams."],"source":"Lesson 8 · Block 8B · Q2 · p. 2"},
+        {"prompt":"From Desert Storm onward, did Guard involvement in overseas deployments increase, including combat and its risks?","points":["Yes."],"source":"Lesson 8 · Block 8E · Q8 · p. 4"}
       ]
     },
     {
@@ -788,6 +1046,24 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
         {"prompt":"Renewed Afghanistan challenge — When did this occur, and why does it matter?","points":["2007–2009. Insurgent recovery, difficult terrain, sanctuaries, and limited resources renewed demands for security forces and revised priorities."],"source":"Volume II, pp. 508–512"},
         {"prompt":"Modular Army — When did this occur, and why does it matter?","points":["2000s. Brigade combat teams increased organizational flexibility; repeated deployments strained personnel, equipment, families, and the force-generation system."],"source":"Volume II, pp. 512–516"},
         {"prompt":"Historical endpoint — When did this occur, and why does it matter?","points":["2008–Early 2009. This edition ends with ongoing wars; do not treat its closing assessments as accounts of the wars' eventual outcomes."],"source":"Volume II, pp. 516–517"}
+      ],
+      "notes": [
+        {"prompt":"After 9/11, what was the Guard's role at home?","points":["Heavy involvement in homeland security."],"source":"Lesson 8 · Block 8C · Q1 · p. 2"},
+        {"prompt":"Did Special Forces play a big role in overthrowing the Taliban?","points":["Yes, a critical role, working with United States airpower and the Northern Alliance. It was a warlord victory, and many Taliban and al Qaeda escaped."],"source":"Lesson 8 · Block 8C · Q2 · p. 2"},
+        {"prompt":"In mountain operations with Afghan forces in 2004, did United States forces achieve success? Could they exploit it?","points":["Success, but not completely. They couldn't exploit it because the Taliban kept sanctuaries in Pakistan, and the United States force, though the largest Western force, was still small."],"source":"Lesson 8 · Block 8C · Q3 · p. 2"},
+        {"prompt":"Did the United States launch air campaigns well before ground operations in both Desert Storm and the Iraq invasion?","points":["No. Desert Storm had a 38-day air campaign first. The 2003 invasion started the ground attack without a prolonged air campaign, which helped achieve surprise."],"source":"Lesson 8 · Block 8D · Q1 · p. 3"},
+        {"prompt":"Which principles of war did the 2003 Iraq invasion show?","points":["Mass, surprise, maneuver, including the 173rd Airborne Brigade, offensive, and economy of force, using the 101st and 82nd Airborne Divisions."],"source":"Lesson 8 · Block 8D · Q2 · p. 3"},
+        {"prompt":"Did the United States make aggressive use of the offensive in the Iraq invasion? Are the Thunder Runs a good example?","points":["Yes to both."],"source":"Lesson 8 · Block 8D · Q3 · p. 3"},
+        {"prompt":"Did Special Forces play a big role in the Iraq invasion?","points":["Yes, supporting the advance and operating elsewhere."],"source":"Lesson 8 · Block 8D · Q4 · p. 3"},
+        {"prompt":"Were Iraqi irregulars so intimidated that they did not strike United States combat units or even support units?","points":["No. Saddam's irregulars made suicide-type attacks and ambushes. Most failed, but one succeeded against a support unit."],"source":"Lesson 8 · Block 8D · Q5 · p. 3"},
+        {"prompt":"How long did the invasion take to topple Saddam?","points":["Under three weeks, from 21 March to 9 April 2003."],"source":"Lesson 8 · Block 8D · Q6 · p. 3"},
+        {"prompt":"In 2003, did nearly all Iraqis greet United States troops eagerly? Did Iraqi factions undermine stability?","points":["No, it was a weak welcome from a fractured society of Sunnis and Ba'athists, Shi'ites, Kurds, and outsiders. And yes, the factions undermined stability."],"source":"Lesson 8 · Block 8E · Q1 · p. 3"},
+        {"prompt":"Were United States forces ample, and were policies like Bremer's popular enough to boost United States legitimacy?","points":["No to both. Low force size, high repair and security demands, bad policies like Bremer's, and poor restraint at Abu Ghraib all hurt legitimacy. Lawlessness grew into an insurgency, and guerrillas moved from mortars to roadside bombs."],"source":"Lesson 8 · Block 8E · Q2 · p. 3"},
+        {"prompt":"In 2004, could the Iraqi government exploit United States tactical victories at places like Samarra?","points":["No. The United States won tactically everywhere, but Iraqi security forces couldn't secure the gains, forcing United States units into whack-a-mole from crisis to crisis."],"source":"Lesson 8 · Block 8E · Q3 · p. 4"},
+        {"prompt":"Did the 2005 Iraqi elections carry omens of the near civil war in 2006?","points":["Yes. Poor Sunni turnout, more violence afterward, and Sunni extremists against Shi'ite extremists. There was heavy strain on the Army and its National Guard."],"source":"Lesson 8 · Block 8E · Q4 · p. 4"},
+        {"prompt":"Did the Surge's counterinsurgency doctrine reflect a long-term embrace of Vietnam's lessons? Did it emphasize kinetic combat over working with locals?","points":["No to both. The new doctrine re-embraced lessons that had been abandoned after Vietnam. It emphasized political and social factors along with kinetic combat skills: clear, hold, build."],"source":"Lesson 8 · Block 8E · Q5 · p. 4"},
+        {"prompt":"During the Surge, did United States forces work with reliable Iraqi allies?","points":["Yes. Local Sunnis in the Anbar Awakening, and the Iraqi Army neutralizing Shi'ite radicals such as the Mahdi Army. Violence declined, and the Surge ended in 2008."],"source":"Lesson 8 · Block 8E · Q6 · p. 4"},
+        {"prompt":"In Afghanistan from 2005 to 2009, did the United States have aggressive NATO allies? Did it eliminate the Pakistani sanctuary? Was there a strong Afghan government?","points":["No to all three. Iraq kept United States troop levels low, the NATO effort was weak, the Pakistani sanctuary remained, and the Afghan government was weak and corrupt. The result was a resurgent Taliban."],"source":"Lesson 8 · Block 8E · Q7 · p. 4"}
       ]
     }
   ],
@@ -853,7 +1129,9 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
 <script>
 (() => {
   const get = id => document.getElementById(id);
-  const data = JSON.parse(get('study-data').textContent);
+  let data;
+  try { data = JSON.parse(get('study-data').textContent); }
+  catch { get('companion-error').hidden = false; return; }
   const nav = get('hub-nav');
   nav.hidden = !/^https?:$/.test(location.protocol);
   const modes = Array.from(document.querySelectorAll('[data-mode]'));
@@ -897,6 +1175,34 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
     option.textContent = label;
     chapter.append(option);
   }
+  // The link fragment identifies a chapter. It works on GitHub Pages and in a local folder.
+  function applyChapterLink() {
+    const target = location.hash.slice(1);
+    if (data.chapters.some(entry => entry.id === target)) {
+      chapter.value = target;
+      get('chapter-notes').open = true;
+    }
+  }
+  function renderChapterNotes() {
+    const entry = mode === 'chapters' && data.chapters.find(x => x.id === chapter.value);
+    const panel = get('chapter-notes');
+    const list = get('notes-list');
+    list.replaceChildren();
+    panel.hidden = !entry || !entry.notes?.length;
+    if (panel.hidden) return;
+    get('notes-title').textContent = 'Supplemental chapter notes (' + entry.notes.length + ')';
+    for (const note of entry.notes) {
+      const title = document.createElement('dt');
+      const body = document.createElement('dd');
+      title.textContent = note.prompt;
+      for (const point of [...note.points, 'Source: ' + note.source]) {
+        const line = document.createElement('p');
+        line.textContent = point;
+        body.append(line);
+      }
+      list.append(title, body);
+    }
+  }
   const scopedCards = () => mode !== 'chapters' ? data[mode]
     : volumes[chapter.value] || (data.chapters.find(entry => entry.id === chapter.value) || data.chapters[0]).cards;
   // A session owns its order. Navigation never shuffles the source arrays.
@@ -914,6 +1220,7 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
     items = shuffleToggle.checked ? shuffle(source) : source;
     position = 0;
     reshuffle.hidden = !shuffleToggle.checked;
+    renderChapterNotes();
     render(moveFocus);
   }
   function render(moveFocus = false) {
@@ -965,7 +1272,14 @@ header.ocs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14
     if (!answer.hidden) get('answer-label').focus();
   });
   get('tool').hidden = false;
+  applyChapterLink();
   startReview();
+  window.addEventListener('hashchange', () => {
+    if (!data.chapters.some(entry => entry.id === location.hash.slice(1))) return;
+    if (mode !== 'chapters') modes.find(button => button.dataset.mode === 'chapters').click();
+    applyChapterLink();
+    startReview(true);
+  });
 })();
 </script>
 </body>
