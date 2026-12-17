@@ -1,9 +1,21 @@
-# Contributing to OCS Study Tools
+# Code of Conduct
 
-Use Discussions for questions and ideas, and Issues for specific bugs or source-backed content corrections. You can report an issue without writing code.
+OCS Study Tools is a community for officer candidates, cadre, and other learners. Everyone should be able to ask a question, report a mistake, or suggest an improvement without being mocked or harassed.
 
-For changes, start with an existing issue or discuss the scope with the maintainer. Create a branch, make the smallest useful change, and open a pull request that references the issue. Test the affected page in a browser. If it is a downloadable study tool, test the standalone HTML offline as well. Add a changelog entry for changes that matter to candidates.
+## What we expect
 
-For content changes, include the volume, chapter, edition, and printed page where practical. Keep instructor-provided review material separate from the independent Reading Companion. Do not submit restricted materials or actual exam questions.
+- Welcome people with different levels of experience.
+- Critique ideas and study material respectfully. Explain disagreements and cite sources when possible.
+- Respect privacy. Keep personal information, restricted or nonpublic materials, and actual exam questions out of public posts.
 
-See [MAINTAINING.md](./MAINTAINING.md) for the release workflow and the [Code of Conduct](./CODE_OF_CONDUCT.md) for participation expectations.
+Harassment, discrimination, threats, personal attacks, and sharing someone’s private information without permission are unacceptable.
+
+## Where this applies
+
+This policy applies to participation in the project’s GitHub Issues, Discussions, pull requests, and other project spaces.
+
+## Reporting and enforcement
+
+Use GitHub’s [reporting options](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam) to report abusive users or content. If a report option for repository maintainers is available on the affected item, you can use it for project moderation. Please avoid opening a public issue containing private incident details.
+
+Maintainers may remove inappropriate content, limit participation, or block accounts as warranted. Maintainers should handle reports discreetly and avoid publicly disclosing the reporter’s identity without permission.
