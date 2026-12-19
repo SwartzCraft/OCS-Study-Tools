@@ -6,6 +6,7 @@ Record changes that matter to candidates. Move shipped entries from Unreleased t
 
 ### OC Guide
 
+- Indexed all 21 Chapter 9 topics with paragraph and page references. Added six oral recall prompts and eight scored questions for a total of 20.
 - Added the permanent chain of command positions from paragraph 9-1a, plus an oral recall prompt and two scored questions with Companion review links.
 
 ## Current repository baseline
