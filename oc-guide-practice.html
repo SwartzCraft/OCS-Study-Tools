@@ -168,6 +168,8 @@ button,select{font:inherit}button{cursor:pointer}
 <nav class="module-nav" aria-label="Study tools"><a class="button" href="./index.html">All topics</a><a class="button" href="./OCGuide.html">Open companion</a></nav>
 <main><section class="panel" aria-labelledby="recite">
 <h2 id="recite">Recite</h2><p>Say the answer aloud, then reveal it and check your wording.</p>
+<h3>Chain of Command</h3><p>Recite the permanent chain of command positions from paragraph 9-1a in the order shown in each column.</p>
+<details><summary>Reveal answer</summary><ol><li>Commander in Chief · Secretary of War · Secretary of the Army · Army Chief of Staff · Chief, NGB</li><li>State Adjutant General (TAG) · State Assistant TAG, Army · Regimental (RTI) Commander · Battalion Commander · OCS Company Commander</li></ol><a class="review-link" href="./OCGuide.html#chain-of-command">Review 9-1a · p. 57</a></details>
 <h3>OCS Honor Code</h3><p>Recite the OCS Honor Code.</p>
 <details><summary>Reveal answer</summary><p>An Officer Candidate will not lie, cheat, or steal, nor tolerate those who do.</p><a class="review-link" href="./OCGuide.html#honor-code">Review 9-1b · p. 57</a></details>
 <h3>Army Values</h3><p>Name the seven Army Values in LDRSHIP order.</p>
@@ -176,7 +178,7 @@ button,select{font:inherit}button{cursor:pointer}
 <details><summary>Reveal answer</summary><p>Leadership is influencing people-by providing purpose, direction, and motivation-while operating to accomplish the mission and improving the organization.</p><a class="review-link" href="./OCGuide.html#leadership">Review 9-1e · p. 58</a></details>
 </section>
 <section class="panel" aria-labelledby="quiz-title"><h2 id="quiz-title">Scored quiz</h2>
-<p>Answer all 10 questions, then submit. Unanswered questions count as missed.</p>
+<p>Answer all 12 questions, then submit. Unanswered questions count as missed.</p>
 <noscript><p>Enable JavaScript to use the scored quiz.</p></noscript>
 <form id="quiz"><div id="questions"></div><button class="button primary" type="submit">Submit quiz</button></form>
 <div id="results" hidden><h3 id="score" tabindex="-1"></h3><ul id="review"></ul>
@@ -189,6 +191,8 @@ button,select{font:inherit}button{cursor:pointer}
   // Each question needs a unique ID, a section, a prompt, an answer and distinct choices containing that answer.
   // Put a comma after each record except the last.
   const questions = [
+    {"id":"chain-tag","section":"chain-of-command","prompt":"In the guide’s chain of command, Which position is marked TAG?","answer":"State Adjutant General","choices":["State Adjutant General","Training Advisory Group","Training and Assessment Guide","The Army Garrison"]},
+    {"id":"chain-rti","section":"chain-of-command","prompt":"Which position does the guide identify with RTI?","answer":"Regimental Commander","choices":["Regimental Commander","Battalion Commander","OCS Company Commander","Army Chief of Staff"]},
     {"id":"value-1","section":"army-values","prompt":"Which Army Value matches “Bear true faith and allegiance to the U.S. Constitution, the Army, and other Soldiers.”","answer":"Loyalty","choices":["Loyalty","Duty","Selfless-Service","Integrity"]},
     {"id":"value-2","section":"army-values","prompt":"Which Army Value matches “Fulfill all obligations.”","answer":"Duty","choices":["Duty","Respect","Honor","Personal Courage"]},
     {"id":"value-3","section":"army-values","prompt":"Which Army Value matches “Treat people as they should be treated.”","answer":"Respect","choices":["Respect","Selfless-Service","Integrity","Loyalty"]},
@@ -200,7 +204,7 @@ button,select{font:inherit}button{cursor:pointer}
     {"id":"honor-toleration","section":"honor-code","prompt":"What does the OCS Honor Code require in addition to personal honesty?","answer":"Do not tolerate lying, cheating, or stealing by others.","choices":["Do not tolerate lying, cheating, or stealing by others.","Take action only when personally affected.","Leave the decision entirely to peers.","Apply the code only during formal evaluations."]},
     {"id":"leadership-means","section":"leadership","prompt":"What three things does a leader provide in the guide’s definition?","answer":"Purpose, direction, and motivation","choices":["Purpose, direction, and motivation","Purpose, authority, and discipline","Direction, instruction, and supervision","Motivation, authority, and evaluation"]}
   ];
-  const sectionNames = {"honor-code":"OCS Honor Code","army-values":"Army Values","leadership":"Leadership Defined"};
+  const sectionNames = {"chain-of-command":"Chain of Command","honor-code":"OCS Honor Code","army-values":"Army Values","leadership":"Leadership Defined"};
 
   const form = document.getElementById("quiz");
   const results = document.getElementById("results");
