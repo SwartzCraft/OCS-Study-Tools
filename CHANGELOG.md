@@ -6,11 +6,13 @@ Record changes that matter to candidates. Move shipped entries from Unreleased t
 
 ### OC Guide
 
-- Prepared a Chapter 9 Required Knowledge Companion covering the OCS Honor Code, Army Values, and leadership definition, with paragraph and page references to the 19 February 2026 Region E Officer Candidate Guide.
-- Prepared a standalone Practice page with three answer-reveal recitation prompts and a 10-question scored quiz. Missed questions link to the relevant Companion section.
-- Prepared an update to the Study Hub's OC Guide card with links to the Companion and Practice pages.
+- Added the permanent chain of command positions from paragraph 9-1a, plus an oral recall prompt and two scored questions with Companion review links.
 
 ## Current repository baseline
+
+### OC Guide
+
+- Published the Chapter 9 Companion and Practice pages and linked them from the Study Hub. The starter module covers the OCS Honor Code, Army Values, and leadership definition using the 19 February 2026 Region E Officer Candidate Guide.
 
 ### Military History
 
