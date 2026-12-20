@@ -13,7 +13,7 @@ Independent, browser-based study tools for Officer Candidate School (OCS). Pract
 | [Military History Practice](https://swartzcraft.github.io/OCS-Study-Tools/military-history.html) | Flashcards, instant-feedback multiple choice, and scored practice tests that default to 25 questions. Missed questions link to their Companion sections. The old Retest Review URL points here. |
 | [UCMJ Study Companion](https://swartzcraft.github.io/OCS-Study-Tools/ucmj-study-companion.html) | Five sections covering foundations, National Guard applicability, disciplinary processes, rights, and common punitive articles. Includes short-answer checks, scenarios, and reference links. |
 | [OC Guide Study Companion](https://swartzcraft.github.io/OCS-Study-Tools/OCGuide.html) | Chapter 9 Required Knowledge from the 19 February 2026 Region E guide. Indexes all 21 Required Knowledge topics with paragraph and page references and includes study notes for selected topics. |
-| [OC Guide Practice](https://swartzcraft.github.io/OCS-Study-Tools/oc-guide-practice.html) | Ten oral recall prompts and a 20-question scored quiz with links to the Companion for missed items. |
+| [OC Guide Practice](https://swartzcraft.github.io/OCS-Study-Tools/oc-guide-practice.html) | Thirteen oral recall prompts and a 26-question scored quiz with links to the Companion for missed items. |
 
 ## How to use it
 
