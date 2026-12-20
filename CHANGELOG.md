@@ -6,6 +6,9 @@ Record changes that matter to candidates. Move shipped entries from Unreleased t
 
 ### OC Guide
 
+- Added guide-style lists for the five-paragraph order headings, 9-Line MEDEVAC study format, and LACE acronym. Numbered the General Orders and weather factors to match the guide.
+- Expanded Practice to 13 oral recall prompts and 26 scored questions with Companion review links.
+
 - Indexed all 21 Chapter 9 topics with paragraph and page references. Added six oral recall prompts and eight scored questions for a total of 20.
 - Added the permanent chain of command positions from paragraph 9-1a, plus an oral recall prompt and two scored questions with Companion review links.
 
