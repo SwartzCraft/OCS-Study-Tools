@@ -6,6 +6,8 @@ Record changes that matter to candidates. Move shipped entries from Unreleased t
 
 ### OC Guide
 
+- Added a collapsible five-paragraph OPORD outline with lettered subparagraphs and numbered items from the Chapter 7 example.
+
 - Added guide-style lists for the five-paragraph order headings, 9-Line MEDEVAC study format, and LACE acronym. Numbered the General Orders and weather factors to match the guide.
 - Expanded Practice to 13 oral recall prompts and 26 scored questions with Companion review links.
 
