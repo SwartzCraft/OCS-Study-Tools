@@ -6,6 +6,8 @@ Record changes that matter to candidates. Move shipped entries from Unreleased t
 
 ### OC Guide
 
+- Added an index of OC Guide doctrine and publication numbers, titles, and printed citation pages. Flagged the unclear AR 350-18 citation.
+
 - Added a collapsible five-paragraph OPORD outline with lettered subparagraphs and numbered items from the Chapter 7 example.
 
 - Added guide-style lists for the five-paragraph order headings, 9-Line MEDEVAC study format, and LACE acronym. Numbered the General Orders and weather factors to match the guide.
