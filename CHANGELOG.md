@@ -6,6 +6,8 @@ Record changes that matter to candidates. Move shipped entries from Unreleased t
 
 ### OC Guide
 
+- Added chapter summaries and printed-page references for Orientation, Policies, and Procedures, with jump links to Chapters 1–3 and 9.
+
 - Added an index of OC Guide doctrine and publication numbers, titles, and printed citation pages. Flagged the unclear AR 350-18 citation.
 
 - Added a collapsible five-paragraph OPORD outline with lettered subparagraphs and numbered items from the Chapter 7 example.
