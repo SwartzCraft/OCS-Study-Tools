@@ -6,6 +6,8 @@ Record changes that matter to candidates. Move shipped entries from Unreleased t
 
 ### OC Guide
 
+- Added summaries for Chapters 7–8 and Appendices A–F. Connected Chapter 7 to the existing OPORD outline and clarified the remaining Chapter 9 reference entries.
+
 - Added study summaries and printed-page references for Chapters 4–6, with chapter navigation and a link to the Honor Code recitation.
 
 - Added chapter summaries and printed-page references for Orientation, Policies, and Procedures, with jump links to Chapters 1–3 and 9.
